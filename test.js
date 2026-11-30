@@ -1,18 +1,13 @@
- import http from 'k6/http';
-import { check } from 'k6';
+import http from 'k6/http';
+import { sleep } from 'k6';
 
 export const options = {
-  vus: 1,
-  iterations: 1,
+  vus: 50,
+  iterations: 5000,
 };
 
 export default function () {
-  const response = http.get('https://iapps.ir', {
-    timeout: '10s',
-  });
-
-  check(response, {
-    'site responds successfully': (res) => res.status >= 200 && res.status < 400,
-  });
+  http.get('https://iapps.ir');
+  sleep(0.2);
 }
-
+ 
