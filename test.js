@@ -1,5 +1,4 @@
-
-import http from 'k6/http';
+ import http from 'k6/http';
 import { check } from 'k6';
 
 export const options = {
@@ -16,3 +15,4 @@ export default function () {
     'site responds successfully': (res) => res.status >= 200 && res.status < 400,
   });
 }
+
